@@ -1,0 +1,65 @@
+﻿🎯 PRD - TO-DO LIST MANAGER API (MVP)
+Contexto de la IA (Vibe Coding): Actuarás como TRAE IA. Debes generar una API REST modular usando Node.js, Express, Mongoose, y JavaScript (JS). La arquitectura debe ser simple: Controlador > Servicio > Modelo. Usa los nombres de archivos modulares estándar de Express (ej. auth.model.js, task.controller.js).
+1. Pensamiento Lógico (El POR QUÉ y el QUÉ GENERAL)
+Aspecto
+	Requisito Principal
+	Objetivo
+	Crear la API backend para una aplicación de gestión de tareas que permita a los usuarios registrarse y manipular solo sus propias tareas.
+	Tecnologías Core
+	Node.js, Express, MongoDB (Mongoose), JWT, bcrypt (hashing), express-validator (validación), cookie-parser (manejo de tokens).
+	Estructura Modular
+	Dos módulos independientes: AUTH y TASKS.
+	Regla Clave (SEGURIDAD)
+	TODAS las rutas en el módulo TASKS deben estar protegidas por un middleware de autenticación (JWT).
+	Front-end
+	La IA no debe generar código de Front-end (React/HTML). Debe enfocarse únicamente en generar una API funcional y documentada para ser consumida.
+	2. Pensamiento Analítico (Detalles de la Arquitectura y Modelos)
+Módulo/Componente
+	Detalle Técnico/Reglas
+	AUTH - Modelo (User)
+	Esquema Mongoose: Debe tener email (string, único, requerido), password (string, requerido), y name (string, opcional). Debe incluir un pre-hook de Mongoose para hacer hashing de la contraseña con bcrypt antes de guardar.
+	AUTH - Rutas
+	POST /api/auth/register: Recibe email, password, name. Valida con express-validator. POST /api/auth/login: Recibe email, password.
+	AUTH - Seguridad
+	El servicio de autenticación debe generar un JWT y enviarlo en una cookie HTTP-only con res.cookie().
+	TASKS - Modelo (Task)
+	Esquema Mongoose: Debe tener title (string, requerido), description (string, opcional), isCompleted (boolean, default false).
+	TASKS - Relación
+	Debe incluir una referencia a userId (Tipo: mongoose.Schema.Types.ObjectId, Referencia: User). Esta es la clave para que cada tarea pertenezca a un usuario.
+	Middlewares
+	Crear un middleware authMiddleware.js que verifique el JWT en la cookie y adjunte el userId al objeto req antes de pasar al controlador.
+	3. Pensamiento Computacional (Funcionalidades Clave y Endpoints)
+Módulo
+	Endpoint
+	Descripción (Función CRUD)
+	AUTH
+	POST /api/auth/register
+	Crea un nuevo usuario y devuelve el token.
+	AUTH
+	POST /api/auth/login
+	Autentica al usuario y establece la cookie JWT.
+	TASKS
+	POST /api/tasks
+	Crear: Crea una nueva tarea y le asigna el userId de la solicitud.
+	TASKS
+	GET /api/tasks
+	Leer (Lista): Devuelve todas las tareas del usuario autenticado. (No mostrar tareas de otros).
+	TASKS
+	PATCH /api/tasks/:id
+	Actualizar: Actualiza una tarea específica. Regla: Solo el propietario de la tarea (userId) puede actualizarla.
+	TASKS
+	DELETE /api/tasks/:id
+	Eliminar: Elimina una tarea específica. Regla: Solo el propietario puede eliminarla.
+	4. Pensamiento Procedimental (Detalles Finos y Output)
+Aspecto
+	Regla de Vibe Coding para la IA
+	Nomenclatura (Vibe)
+	Usar camelCase para variables y nombres de funciones. Usar el prefijo _id para identificadores de MongoDB.
+	Archivos de Config
+	Generar el archivo .env.example con placeholders para MONGO_URI, JWT_SECRET, etc.
+	Error Handling
+	Usar una función centralizada de manejo de errores (errorHandler.js) y respuestas consistentes (código HTTP + mensaje/error).
+	Output a Generar
+	index.js (configuración), .env.example, authMiddleware.js y todos los archivos Controller/Service/Model para los módulos AUTH y TASKS.
+	Documentación
+	Generar un README.md simple con instrucciones de inicio (npm install, npm start) y una lista de los endpoints generados.
